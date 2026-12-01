@@ -7,6 +7,7 @@ using LiveChartsCore.SkiaSharpView.WPF;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Diagnostics.Contracts;
 using System.IO;
 using System.Linq;
@@ -15,9 +16,10 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Controls;
-using System.Windows.Media.Animation;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 
 namespace AdminPanel.ViewModel
@@ -25,6 +27,7 @@ namespace AdminPanel.ViewModel
     public class MainViewModel 
     {
         public ObservableCollection<Clients> ClientsItem { get; set; } = new();
+        private ICollectionView _clientsView;
 
         public StaticInfoTextBox staticInfoTextBox { get; set; } = new();
 
@@ -35,6 +38,8 @@ namespace AdminPanel.ViewModel
 
         public MainViewModel()
         {
+            _clientsView = CollectionViewSource.GetDefaultView(ClientsItem);
+
             _ = StartPollingAsync();
         }
 
@@ -63,6 +68,7 @@ namespace AdminPanel.ViewModel
                                     ClientsItem.Add(new Clients { Id = c.Id, MachineName = c.MachineName });
                                 }
                             }
+                            _clientsView.Refresh();
                         }
                     }
                 }
@@ -296,5 +302,29 @@ namespace AdminPanel.ViewModel
             }
         }
 
+        public void SearchClients(string searchText)
+        {
+            searchText = searchText?.Trim() ?? string.Empty;
+
+            _clientsView.Filter = item =>
+            {
+                if (string.IsNullOrWhiteSpace(searchText))
+                    return true;
+
+                if (item is Clients client)
+                {
+                    return client.MachineName?.Contains(
+                        searchText,
+                        StringComparison.OrdinalIgnoreCase) == true;
+                }
+
+                return true;
+            };
+
+            if (_clientsView.IsEmpty)
+            {
+                _clientsView.Filter = null;
+            }
+        }
     }
 }

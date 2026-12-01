@@ -188,6 +188,7 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBox Grid.Column="0"
+                                 x:Name="SearchClients"
                                  BorderBrush="#333333"
                                  FontFamily="Consolas"
                                  FontSize="16">
@@ -200,9 +201,12 @@
                         </TextBox>
 
                         <Button Grid.Column="1"
+                                Tag="searchClientsInList"
                                 Background="White"
                                 BorderBrush="White"
-                                Cursor="Hand">
+                                Cursor="Hand"
+                                Click="SearchClients_Btn"
+                                KeyDown="SearchClients_KeyDown">
                             <Image Source="/Images/search.png"
                                    Width="30"
                                    Height="30" />

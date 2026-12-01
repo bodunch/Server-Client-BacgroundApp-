@@ -1,11 +1,12 @@
 ﻿using AdminPanel.Services.Charts;
 using AdminPanel.Services.CPU;
+using AdminPanel.Services.Monitoring;
 using AdminPanel.Services.Procceses;
 using AdminPanel.Services.Procceses.ThreatManager;
 using AdminPanel.Services.RAM;
 using AdminPanel.ViewModel;
 using AdminPanel.ViewModel.SendCommand;
-using AdminPanel.Services.Monitoring;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Net.Http;
 using System.Text;
@@ -29,6 +30,7 @@ namespace AdminPanel
 
         private readonly ScreenReceiverService _screenReceiver;
         public string SelectedMachineName { get; set; }
+
 
         public MainWindow()
         {
@@ -133,6 +135,27 @@ namespace AdminPanel
         {
             _screenReceiver.Dispose();
             base.OnClosed(e);
+        }
+
+        private void SearchClients_Btn(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is MainViewModel vm)
+            {
+                vm.SearchClients(SearchClients.Text);
+            }
+        }
+
+        private void SearchClients_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                if (DataContext is MainViewModel vm)
+                {
+                    vm.SearchClients(SearchClients.Text);
+                }
+
+                e.Handled = true;
+            }
         }
     }
 }
