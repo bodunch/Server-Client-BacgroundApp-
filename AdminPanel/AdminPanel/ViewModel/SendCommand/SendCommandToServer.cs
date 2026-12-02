@@ -6,29 +6,36 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using AdminPanel.Services.Commands;
 
 namespace AdminPanel.ViewModel.SendCommand
 {
     public class SendCommandToServer
     {
+        private HistoryCommandsFile hcf = new HistoryCommandsFile();
+
         public async Task SendCommandPowerOff(string machineName, HttpClient httpClient)
         {
+            hcf.WriteCommandToFile(machineName, "pcoff");
             await SendRequestAsync(machineName, "pcoff", httpClient);
         }
 
         public async Task SendCommandReboot(string machineName, HttpClient httpClient)
         {
+            hcf.WriteCommandToFile(machineName, "pcreboot");
             await SendRequestAsync(machineName, "pcreboot", httpClient);
         }
 
         public async Task SendCommandNetworOff(string machineName, HttpClient httpClient)
         {
+            hcf.WriteCommandToFile(machineName, "network");
             await SendRequestAsync(machineName, "network", httpClient);
         }
 
         public async Task SendAdminCustomCommand(string machineName, HttpClient httpClient, string command)
         {
             if (string.IsNullOrEmpty(command)) return;
+            hcf.WriteCommandToFile(machineName, command);
             await SendRequestAsync(machineName, command, httpClient);
         }
 

@@ -1,4 +1,5 @@
 ﻿using AdminPanel.Services.Charts;
+using AdminPanel.Services.Commands;
 using AdminPanel.Services.CPU;
 using AdminPanel.Services.Monitoring;
 using AdminPanel.Services.Procceses;
@@ -30,6 +31,8 @@ namespace AdminPanel
 
         private readonly ScreenReceiverService _screenReceiver;
         public string SelectedMachineName { get; set; }
+
+        private readonly HistoryCommandsFile _historyCommandsFile = new HistoryCommandsFile();
 
 
         public MainWindow()
@@ -163,6 +166,16 @@ namespace AdminPanel
             {
                 TxtCustomCommand.Text= string.Empty;
             }
+        }
+
+        private void OpenHistoryWindow(object sender, RoutedEventArgs e)
+        {
+            var historyWindow = new CommandHistoryWindow(_historyCommandsFile)
+            {
+                Owner = this
+            };
+
+            historyWindow.Show();
         }
     }
 }
