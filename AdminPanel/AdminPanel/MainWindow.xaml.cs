@@ -110,7 +110,6 @@ namespace AdminPanel
 
                 if(DataContext is MainViewModel viewModel)
                 {
-                    
                     SendCommandToServer scs = new SendCommandToServer();
                     await scs.SendAdminCustomCommand(targetClientMachineName, _httpClient, command);
                     TxtCustomCommand.Clear();
@@ -155,6 +154,14 @@ namespace AdminPanel
                 }
 
                 e.Handled = true;
+            }
+        }
+
+        private void ClearCommandTextBox(object sender, RoutedEventArgs e)
+        {
+            if(sender is Button)
+            {
+                TxtCustomCommand.Text= string.Empty;
             }
         }
     }
