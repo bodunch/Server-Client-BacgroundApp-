@@ -52,3 +52,5 @@ D:\C#\dotnet\ExserverAndClient\AdminPanel\AdminPanel\obj\Debug\net9.0-windows\Ad
 D:\C#\dotnet\ExserverAndClient\AdminPanel\AdminPanel\obj\Debug\net9.0-windows\ref\AdminPanel.dll
 D:\C#\dotnet\ExserverAndClient\AdminPanel\AdminPanel\obj\Debug\net9.0-windows\Services\Commands\CommandHistoryWindow.g.cs
 D:\C#\dotnet\ExserverAndClient\AdminPanel\AdminPanel\obj\Debug\net9.0-windows\Services\Commands\CommandHistoryWindow.baml
+D:\C#\dotnet\ExserverAndClient\AdminPanel\AdminPanel\obj\Debug\net9.0-windows\Services\Settings\SettingsWindow.g.cs
+D:\C#\dotnet\ExserverAndClient\AdminPanel\AdminPanel\obj\Debug\net9.0-windows\Services\Settings\SettingsWindow.baml

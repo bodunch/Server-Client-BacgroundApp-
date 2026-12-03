@@ -5,6 +5,7 @@ using AdminPanel.Services.Monitoring;
 using AdminPanel.Services.Procceses;
 using AdminPanel.Services.Procceses.ThreatManager;
 using AdminPanel.Services.RAM;
+using AdminPanel.Services.Settings;
 using AdminPanel.ViewModel;
 using AdminPanel.ViewModel.SendCommand;
 using System.ComponentModel;
@@ -176,6 +177,12 @@ namespace AdminPanel
             };
 
             historyWindow.Show();
+        }
+
+        private void OpenSettingsWindow(object sender, RoutedEventArgs e)
+        {
+            var settingsWindow = new SettingsWindow();
+            settingsWindow.Show();
         }
     }
 }

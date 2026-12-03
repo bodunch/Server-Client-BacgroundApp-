@@ -91,7 +91,6 @@
         </Grid.RowDefinitions>
         
         
-
         <Label Grid.Column="0"
                Grid.Row="0"
                Grid.ColumnSpan="2"
@@ -107,7 +106,8 @@
                 Background="#CCD9D9"
                 BorderBrush="#CCD9D9"
                 Cursor="Hand"
-                Margin="740,10,30,10">
+                Margin="740,10,30,10"
+                Click="OpenSettingsWindow">
             <Image Source="/Images/settings.png"
                    Width="50"
                    Height="50" />
@@ -485,19 +485,6 @@
                        HorizontalAlignment="Left"
                        FontSize="20"
                        FontFamily="Consolas" />
-
-                <Button Grid.Column="6"
-                        Grid.Row="0"
-                        Margin="0, 0, 0, 2.5"
-                        Style="{StaticResource CustomHoverButton}"
-                        FontFamily="Consolas">
-                    <Button.Resources>
-                        <Style TargetType="Border">
-                            <Setter Property="CornerRadius"
-                                    Value="18" />
-                        </Style>
-                    </Button.Resources>
-                </Button>
 
                 <UniformGrid Grid.Column="0"
                              Grid.Row="1"

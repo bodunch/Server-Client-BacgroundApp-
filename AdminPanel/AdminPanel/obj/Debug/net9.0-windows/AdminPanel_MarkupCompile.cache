@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET9_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 D:\C#\dotnet\ExserverAndClient\AdminPanel\AdminPanel\App.xaml
-22048365504
+3340552251
 
-53-1367952177
+54547276224
 2132078104085
-MainWindow.xaml;Services\Commands\CommandHistoryWindow.xaml;
+MainWindow.xaml;Services\Commands\CommandHistoryWindow.xaml;Services\Settings\SettingsWindow.xaml;
 
 False
 
